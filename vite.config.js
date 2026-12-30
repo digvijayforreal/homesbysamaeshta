@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 
-// GitHub Pages serves the site from /<repo>/, so the deploy workflow sets
-// BASE_PATH. Local dev and other hosts use the root.
+// Relative asset paths: the built site works from any folder
+// (e.g. https://<user>.github.io/<repo>/, even after a repo rename) or a domain root.
 export default defineConfig({
-  base: process.env.BASE_PATH || '/',
+  base: './',
 });
