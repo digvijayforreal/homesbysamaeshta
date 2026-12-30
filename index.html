@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Samaeshta · Architecture | Interiors | Design</title>
+    <meta
+      name="description"
+      content="Samaeshta is an architecture and interior design studio crafting refined, liveable homes, founded by Sailee Aditya Mane."
+    />
+    <meta name="theme-color" content="#1f5ca6" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <!-- Phones (incl. landscape) skip the intro and open straight on the Studio.
+         Keep this query in sync with the launch-image preload below. -->
+    <script>
+      if (matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)').matches) {
+        document.documentElement.classList.add('no-intro');
+      }
+    </script>
+    <link
+      rel="preload"
+      as="image"
+      href="/images/launch.jpg"
+      media="(min-width: 768px) and (pointer: fine), (min-width: 768px) and (min-height: 501px)"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="is-loading">
+    <a class="skip-link" href="#studio">Skip intro</a>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Phone splash: logo shows, flies up into the header, Studio appears -->
+    <div class="splash" id="splash" aria-hidden="true">
+      <div class="splash-bg" id="splashBg"></div>
+      <div class="splash-logo" id="splashLogo">
+        <img class="splash-mark" id="splashMark" src="/images/logo-mark.png" alt="" width="795" height="612" />
+        <img class="splash-word" id="splashWord" src="/images/logo-word.png" alt="" width="1100" height="208" />
+      </div>
+    </div>
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="site-header" id="siteHeader">
+      <a class="brand" href="#top" aria-label="Samaeshta – back to top">
+        <img class="brand-mark" id="brandMark" src="/images/logo-mark.png" alt="" width="795" height="612" />
+        <span class="brand-text">
+          <span class="brand-name">Samaeshta</span>
+          <span class="brand-tag">Architecture · Interiors · Design</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#studio" data-hover>Studio</a>
+        <a href="#services" data-hover>Services</a>
+        <a href="#people" data-hover>Founder</a>
+        <a href="#process" data-hover>Process</a>
+        <a class="nav-cta magnetic" href="#contact"><span>Let’s talk</span></a>
+      </nav>
+      <span class="header-progress" id="headerProgress" aria-hidden="true"></span>
+    </header>
+
+    <main>
+      <!-- ===================== INTRO ===================== -->
+      <section class="intro" id="top" aria-label="Introduction">
+        <div class="intro-stage" id="introStage">
+          <canvas class="frames" id="frames" aria-hidden="true"></canvas>
+          <div class="frames-shade" aria-hidden="true"></div>
+
+          <!-- Story chapters that change with the video -->
+          <ol class="chapters" aria-hidden="true">
+            <li class="chapter"><span class="chapter-no">01</span><span class="chapter-title">From skyline<br /><em>to sanctuary</em></span></li>
+            <li class="chapter"><span class="chapter-no">02</span><span class="chapter-title">Warmth in<br /><em>every texture</em></span></li>
+            <li class="chapter"><span class="chapter-no">03</span><span class="chapter-title">Calm, curated<br /><em>&amp; considered</em></span></li>
+            <li class="chapter"><span class="chapter-no">04</span><span class="chapter-title">Designed to be<br /><em>lived in</em></span></li>
+          </ol>
+          <div class="intro-meter" aria-hidden="true">
+            <span class="intro-meter-count"><span id="chapterNow">01</span> / 04</span>
+            <span class="intro-meter-track"><span class="intro-meter-fill" id="introFill"></span></span>
+          </div>
+
+          <!-- Launch screen -->
+          <div class="launch" id="launch">
+            <img class="launch-img" src="/images/launch.jpg" alt="Samaeshta logo in gold on a panelled wall" width="1600" height="900" loading="lazy" />
+            <div class="launch-ui">
+              <div class="loader" role="progressbar" aria-label="Loading experience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loader">
+                <span class="loader-num" id="loaderNum">0</span>
+                <span class="loader-line"><span class="loader-bar" id="loaderBar"></span></span>
+              </div>
+              <p class="scroll-hint" id="scrollHint">
+                <span>Scroll to enter</span>
+                <span class="scroll-line" aria-hidden="true"></span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Center logo (transparent) floating over the video -->
+          <div class="hero-logo" id="heroLogo" aria-hidden="true">
+            <img class="hero-mark" id="heroMark" src="/images/logo-mark.png" alt="" width="795" height="612" />
+            <img class="hero-word" id="heroWord" src="/images/logo-word.png" alt="" width="1100" height="208" />
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== MARQUEE ===================== -->
+      <div class="marquee" aria-label="Our services">
+        <div class="marquee-track" id="marquee">
+          <div class="marquee-group">
+            <span>Architecture</span><i>✦</i><span>Interior Design</span><i>✦</i><span>Turnkey Projects</span><i>✦</i>
+            <span>Space Planning</span><i>✦</i><span>Bespoke Furniture</span><i>✦</i><span>3D Visualisation</span><i>✦</i>
+          </div>
+          <div class="marquee-group" aria-hidden="true">
+            <span>Architecture</span><i>✦</i><span>Interior Design</span><i>✦</i><span>Turnkey Projects</span><i>✦</i>
+            <span>Space Planning</span><i>✦</i><span>Bespoke Furniture</span><i>✦</i><span>3D Visualisation</span><i>✦</i>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== STUDIO ===================== -->
+      <section class="studio section light" id="studio">
+        <div class="container">
+          <p class="eyebrow"><span>(01)</span> The Studio</p>
+          <h2 class="display split">Where luxury meets <em>thoughtful design.</em></h2>
+
+          <div class="studio-grid">
+            <div class="studio-media">
+              <figure class="img-reveal studio-main" data-cursor="Explore">
+                <img class="parallax" src="/frames/frame_0060.webp" alt="Warm living room with a bespoke timber library wall" loading="lazy" width="1280" height="720" />
+              </figure>
+              <figure class="img-reveal studio-small">
+                <img class="parallax" src="/frames/frame_0166.webp" alt="Living room with navy sofa and curated gallery wall" loading="lazy" width="1280" height="720" />
+              </figure>
+            </div>
+
+            <div class="studio-copy">
+              <p class="lead fade-up">
+                Samaeshta is an architecture and interior design studio creating homes that are calm, personal and
+                built to last.
+              </p>
+              <p class="fade-up">
+                We work closely with every client, from the first conversation to the final styled shelf, balancing
+                beauty with the way you actually live. Light, proportion and honest materials guide every decision.
+              </p>
+              <ul class="pill-list fade-up" role="list">
+                <li>Residential</li>
+                <li>Commercial</li>
+                <li>Turnkey</li>
+                <li>Renovation</li>
+              </ul>
+              <a class="text-link fade-up" href="#people" data-hover>Meet the founder <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SERVICES ===================== -->
+      <section class="services section dark" id="services">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow"><span>(02)</span> What we do</p>
+            <h2 class="display split">Every detail, <em>under one roof.</em></h2>
+          </div>
+
+          <ul class="service-list" role="list" id="serviceList">
+            <li class="service">
+              <span class="service-no">01</span>
+              <h3 class="service-title">Architecture</h3>
+              <p class="service-desc">New builds, extensions and façades planned around light, site and how you live.</p>
+            </li>
+            <li class="service">
+              <span class="service-no">02</span>
+              <h3 class="service-title">Interior Design</h3>
+              <p class="service-desc">Layouts, materials, lighting and colour, composed into one cohesive story.</p>
+            </li>
+            <li class="service">
+              <span class="service-no">03</span>
+              <h3 class="service-title">Turnkey Execution</h3>
+              <p class="service-desc">Site management, vendors and timelines handled end to end, ready to move in.</p>
+            </li>
+            <li class="service">
+              <span class="service-no">04</span>
+              <h3 class="service-title">Furniture &amp; Styling</h3>
+              <p class="service-desc">Bespoke pieces, art and soft furnishings that make a house feel finished.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== OUR WORK (horizontal) ===================== -->
+      <section class="gallery dark" id="gallery" aria-label="Our work">
+        <div class="gallery-pin" id="galleryPin">
+          <div class="gallery-head container">
+            <p class="eyebrow"><span>(03)</span> Portfolio</p>
+            <h2 class="display">Our work, <em>beautifully framed.</em></h2>
+            <div class="gallery-nav">
+              <button class="gallery-btn" type="button" id="galleryPrev" aria-label="Previous design" aria-controls="galleryTrack">←</button>
+              <button class="gallery-btn" type="button" id="galleryNext" aria-label="Next design" aria-controls="galleryTrack">→</button>
+            </div>
+          </div>
+          <div class="gallery-track" id="galleryTrack">
+            <article class="space-card" data-cursor="View">
+              <div class="space-img"><img src="/frames/frame_0030.webp" alt="Glass-walled high-rise living room at dusk" loading="lazy" width="1280" height="720" /></div>
+              <div class="space-meta"><span>01</span><h3>Skyline Living</h3><p>Glass, light &amp; city views</p></div>
+            </article>
+            <article class="space-card" data-cursor="View">
+              <div class="space-img"><img src="/frames/frame_0055.webp" alt="Living room with timber library and green sofa" loading="lazy" width="1280" height="720" /></div>
+              <div class="space-meta"><span>02</span><h3>The Library Lounge</h3><p>Timber, books &amp; deep greens</p></div>
+            </article>
+            <article class="space-card" data-cursor="View">
+              <div class="space-img"><img src="/frames/frame_0105.webp" alt="Neutral lounge with limewash wall and pampas grass" loading="lazy" width="1280" height="720" /></div>
+              <div class="space-meta"><span>03</span><h3>Sand &amp; Stone</h3><p>Limewash, linen &amp; oak</p></div>
+            </article>
+            <article class="space-card" data-cursor="View">
+              <div class="space-img"><img src="/frames/frame_0122.webp" alt="Minimal beige living room with wooden coffee tables" loading="lazy" width="1280" height="720" /></div>
+              <div class="space-meta"><span>04</span><h3>Quiet Neutrals</h3><p>Soft forms, warm tones</p></div>
+            </article>
+            <article class="space-card" data-cursor="View">
+              <div class="space-img"><img src="/frames/frame_0189.webp" alt="Charcoal-panelled living room with navy velvet sofa" loading="lazy" width="1280" height="720" /></div>
+              <div class="space-meta"><span>05</span><h3>Midnight Gallery</h3><p>Charcoal, velvet &amp; brass</p></div>
+            </article>
+            <a class="space-card space-cta" href="#contact" data-cursor="Talk">
+              <span class="space-cta-inner">
+                <span>Your space</span>
+                <em>could be next</em>
+                <span class="space-cta-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== PEOPLE ===================== -->
+      <section class="people section light" id="people">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow"><span>(04)</span> The Founder</p>
+            <h2 class="display split">The mind behind <em>Samaeshta.</em></h2>
+          </div>
+
+          <article class="founder">
+            <div class="founder-id fade-up">
+              <p class="person-role">Founder · Architect &amp; Interior Designer</p>
+              <h3 class="founder-name">Sailee <em>Aditya</em> Mane</h3>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== PROCESS ===================== -->
+      <section class="process section dark" id="process">
+        <div class="container process-grid">
+          <div class="process-head">
+            <p class="eyebrow"><span>(05)</span> How we work</p>
+            <h2 class="display split">A clear path from <em>idea to keys.</em></h2>
+            <p class="muted fade-up">Four focused stages, one dedicated team, and full transparency on design, budget and timelines.</p>
+          </div>
+          <ol class="steps" id="steps">
+            <li class="step-line" aria-hidden="true"><span id="stepLineFill"></span></li>
+            <li class="step">
+              <span class="step-dot" aria-hidden="true"></span>
+              <span class="step-no">01</span>
+              <h3>Consult</h3>
+              <p>We listen to how you live, what you love and what the space needs.</p>
+            </li>
+            <li class="step">
+              <span class="step-dot" aria-hidden="true"></span>
+              <span class="step-no">02</span>
+              <h3>Concept</h3>
+              <p>Moodboards, layouts and 3D views to shape the direction together.</p>
+            </li>
+            <li class="step">
+              <span class="step-dot" aria-hidden="true"></span>
+              <span class="step-no">03</span>
+              <h3>Design</h3>
+              <p>Detailed drawings, material selections and a transparent budget.</p>
+            </li>
+            <li class="step">
+              <span class="step-dot" aria-hidden="true"></span>
+              <span class="step-no">04</span>
+              <h3>Deliver</h3>
+              <p>Execution, site supervision, styling and a handover you’ll love.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===================== NUMBERS ===================== -->
+      <section class="numbers section light" id="clients">
+        <div class="container">
+          <div class="section-head center">
+            <p class="eyebrow"><span>(06)</span> In numbers</p>
+            <h2 class="display split">Trusted by families <em>&amp; businesses.</em></h2>
+          </div>
+          <!-- PLACEHOLDER: confirm the client count (data-count) -->
+          <ul class="stats" role="list">
+            <li class="stat"><span class="stat-num"><span data-count="60">0</span><sup>+</sup></span><span class="stat-label">Projects delivered</span></li>
+            <li class="stat"><span class="stat-num"><span data-count="60">0</span><sup>+</sup></span><span class="stat-label">Happy clients</span></li>
+            <li class="stat"><span class="stat-num"><span data-count="6">0</span><sup>+</sup></span><span class="stat-label">Years of experience</span></li>
+            <li class="stat"><span class="stat-num"><span data-count="7">0</span><sup>+</sup></span><span class="stat-label">Cities in India &amp; abroad</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ===================== CONTACT ===================== -->
+      <section class="contact section dark" id="contact">
+        <div class="container">
+          <div class="contact-hero">
+            <p class="eyebrow"><span>(07)</span> Contact</p>
+            <h2 class="mega split">Let’s design your <em>next space.</em></h2>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-info fade-up">
+              <p class="muted">Tell us a little about your project and we’ll get back to you within one working day.</p>
+              <ul class="contact-list" role="list">
+                <li><span class="contact-label">Call</span><a data-contact="phone" href="#" data-hover>—</a></li>
+                <li><span class="contact-label">Email</span><a data-contact="email" href="#" data-hover>—</a></li>
+                <li><span class="contact-label">Instagram</span><a data-contact="instagram" href="#" target="_blank" rel="noopener" data-hover>—</a></li>
+                <li><span class="contact-label">Hours</span><span data-contact="hours">—</span></li>
+              </ul>
+              <a class="btn btn-outline magnetic" data-contact="whatsapp" href="#" target="_blank" rel="noopener"><span>Chat on WhatsApp</span></a>
+            </div>
+
+            <form class="contact-form fade-up" id="contactForm" novalidate>
+              <div class="field">
+                <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="80" placeholder=" " />
+                <label for="cf-name">Your name</label>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <input id="cf-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" pattern="[0-9+\-\s()]{7,20}" placeholder=" " />
+                  <label for="cf-phone">Phone</label>
+                </div>
+                <div class="field">
+                  <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder=" " />
+                  <label for="cf-email">Email (optional)</label>
+                </div>
+              </div>
+              <fieldset class="chips">
+                <legend>Project type</legend>
+                <label><input type="radio" name="type" value="Full home interiors" checked /><span>Full home</span></label>
+                <label><input type="radio" name="type" value="Architecture & new build" /><span>Architecture</span></label>
+                <label><input type="radio" name="type" value="Kitchen / wardrobe" /><span>Kitchen</span></label>
+                <label><input type="radio" name="type" value="Office / commercial" /><span>Commercial</span></label>
+                <label><input type="radio" name="type" value="Something else" /><span>Other</span></label>
+              </fieldset>
+              <div class="field">
+                <textarea id="cf-message" name="message" rows="3" maxlength="1000" placeholder=" "></textarea>
+                <label for="cf-message">Tell us about your project</label>
+              </div>
+              <button class="btn btn-gold magnetic" type="submit"><span>Send via WhatsApp</span></button>
+              <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <img src="/images/logo-mark.png" alt="" width="795" height="612" class="footer-mark" />
+          <nav class="footer-nav" aria-label="Footer">
+            <a href="#studio" data-hover>Studio</a>
+            <a href="#services" data-hover>Services</a>
+            <a href="#people" data-hover>Founder</a>
+            <a href="#contact" data-hover>Contact</a>
+            <a data-contact="instagram" href="#" target="_blank" rel="noopener" data-hover>Instagram</a>
+          </nav>
+          <a class="to-top magnetic" href="#top" aria-label="Back to top"><span aria-hidden="true">↑</span></a>
+        </div>
+        <p class="footer-word" aria-hidden="true">Samaeshta</p>
+        <div class="footer-bottom">
+          <p>© <span id="year"></span> Samaeshta. All rights reserved.</p>
+          <p>Architecture | Interiors | Design</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- custom cursor (desktop only) -->
+    <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+
+# Working/source files kept locally, not part of the website
+/*.mp4
+/*.jpeg
+/*.jpg
+/Gemini_Generated_Image_*.png
+/launchpage.png
+/logo.png
+/Samaeshta Metallic Architecture Logo.png
+/source-assets/
