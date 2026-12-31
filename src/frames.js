@@ -95,7 +95,7 @@ export function createFramePlayer(canvas, { count, path }) {
     // Blurred, darkened fill
     drawCover(blurCtx, img, 0, 0, blur.width, blur.height);
     ctx.drawImage(blur, 0, 0, width, height);
-    ctx.fillStyle = 'rgba(11, 42, 82, 0.5)';
+    ctx.fillStyle = 'rgba(17, 43, 57, 0.5)';
     ctx.fillRect(0, 0, width, height);
 
     // Sharp card

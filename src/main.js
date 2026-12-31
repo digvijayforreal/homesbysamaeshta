@@ -164,7 +164,7 @@ function initIntro() {
       },
       8.4
     )
-    .to(header, { backgroundColor: 'rgba(31, 92, 166, 0.85)', duration: 0.8 }, 9.2)
+    .to(header, { backgroundColor: 'rgba(45, 94, 120, 0.85)', duration: 0.8 }, 9.2)
     .to([brandText, nav], { opacity: 1, duration: 0.6 }, 9.4)
     .to(brandMark, { opacity: 1, duration: 0.1 }, 9.9)
     .to(heroLogo, { autoAlpha: 0, duration: 0.1 }, 9.9);
