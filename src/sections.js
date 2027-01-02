@@ -6,8 +6,6 @@ import { CONTACT } from './config.js';
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 export function initSections({ lenis, reduceMotion }) {
-  // Pinned sections first so later triggers measure the correct offsets
-  initGallery(lenis, reduceMotion);
   initMarquee(lenis, reduceMotion);
   initHeadings(reduceMotion);
   initReveals(reduceMotion);
@@ -109,96 +107,6 @@ function initMarquee(lenis, reduceMotion) {
     const boost = 1 + Math.min(Math.abs(velocity) / 6, 5);
     gsap.to(loop, { timeScale: boost * direction, duration: 0.2, overwrite: true });
     gsap.to(loop, { timeScale: direction, duration: 1.2, delay: 0.25, ease: 'power2.out' });
-  });
-}
-
-/* ---------------------------------------------------------------------------
-   Portfolio: vertical scroll drives a horizontal track (desktop only)
---------------------------------------------------------------------------- */
-function initGallery(lenis, reduceMotion) {
-  const section = document.getElementById('gallery');
-  const track = document.getElementById('galleryTrack');
-  const prevBtn = document.getElementById('galleryPrev');
-  const nextBtn = document.getElementById('galleryNext');
-  if (!section || !track) return;
-
-  const cards = Array.from(track.querySelectorAll('.space-card'));
-  // Prev/next behaviour depends on the layout; each matchMedia branch sets it
-  let step = () => {};
-  let syncButtons = () => {};
-  prevBtn?.addEventListener('click', () => step(-1));
-  nextBtn?.addEventListener('click', () => step(1));
-
-  const setDisabled = (atStart, atEnd) => {
-    if (prevBtn) prevBtn.disabled = atStart;
-    if (nextBtn) nextBtn.disabled = atEnd;
-  };
-
-  const mm = gsap.matchMedia();
-
-  // Phones/tablets (≤860px): the track is a static photo grid in CSS – no
-  // pinning, no horizontal movement, prev/next buttons hidden.
-
-  mm.add('(min-width: 861px)', () => {
-    const distance = () => Math.max(0, track.scrollWidth - window.innerWidth);
-    const tween = gsap.to(track, {
-      x: () => -distance(),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: section,
-        start: 'top top',
-        end: () => `+=${distance()}`,
-        pin: true,
-        scrub: reduceMotion ? true : 0.6,
-        invalidateOnRefresh: true,
-        onUpdate: () => syncButtons(),
-        onRefresh: () => syncButtons(),
-      },
-    });
-    const st = tween.scrollTrigger;
-
-    // 1px of vertical scroll moves the track 1px, so each card has an exact
-    // page scroll position that brings it to the left edge.
-    const stops = () => {
-      const padL = parseFloat(getComputedStyle(track).paddingLeft) || 0;
-      const max = distance();
-      return cards.map((c) => Math.min(max, Math.max(0, c.offsetLeft - padL)));
-    };
-    const current = () => Math.min(distance(), Math.max(0, lenis.scroll - st.start));
-
-    syncButtons = () => {
-      const pos = current();
-      setDisabled(pos <= 2, pos >= distance() - 2);
-    };
-    step = (dir) => {
-      const pos = current();
-      const list = stops();
-      const target =
-        dir > 0
-          ? (list.find((s) => s > pos + 4) ?? distance())
-          : ([...list].reverse().find((s) => s < pos - 4) ?? 0);
-      lenis.scrollTo(st.start + target, { duration: reduceMotion ? 0 : 1.1 });
-    };
-    syncButtons();
-
-    // Cards lift into place as they enter from the right
-    if (!reduceMotion) {
-      gsap.utils.toArray('.space-card').forEach((card) => {
-        gsap.from(card, {
-          y: 80,
-          rotate: 2,
-          autoAlpha: 0.2,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: card,
-            containerAnimation: tween,
-            start: 'left 100%',
-            end: 'left 65%',
-            scrub: true,
-          },
-        });
-      });
-    }
   });
 }
 
