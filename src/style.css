@@ -658,16 +658,9 @@ body:not(.is-loading) .scroll-hint {
   align-items: center;
   transform-origin: 0 0;
   pointer-events: none;
-  opacity: 1;
+  opacity: 0;
   filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.5));
   will-change: transform, opacity;
-}
-.hero-services {
-  margin-top: 0.8em;
-  color: #dac5a4;
-  font: 500 clamp(0.65rem, 1.1vw, 1rem)/1.2 var(--font-body);
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
 }
 .hero-mark, .hero-word { filter: url(#gold-edge); }
 .hero-mark {

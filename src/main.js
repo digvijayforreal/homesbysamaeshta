@@ -100,7 +100,7 @@ function initIntro() {
   }
 
   /* Intro timeline (10 units, scrubbed + pinned)
-     0.0–1.45 launch wall dissolves behind the stationary logo
+     0.0–1.45 original launch artwork dissolves into the frames
      0.0–8.2  frames 1→190, chapters 01–04
      8.4–10   logo flies to header */
   const VIDEO_END = 8.2;
@@ -122,7 +122,7 @@ function initIntro() {
 
   intro
     .to(launch, { autoAlpha: 0, duration: 1.45, ease: 'sine.inOut' }, 0)
-    .to('.hero-services', { autoAlpha: 0, duration: 0.85, ease: 'sine.inOut' }, 0)
+    .fromTo(heroLogo, { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.05, ease: 'sine.inOut' }, 0.7)
     .to(
       playhead,
       {
