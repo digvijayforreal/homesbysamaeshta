@@ -20,7 +20,6 @@ export const CONTACT = {
   email: 'homesbysamaeshta@gmail.com',
   // Add a studio address here and restore the "Studio" row in index.html to show it
   address: '',
-  hours: 'Mon – Sat · 10:00 – 19:00', // PLACEHOLDER
   instagram: 'https://www.instagram.com/homes.by.samaeshta/',
   instagramHandle: '@homes.by.samaeshta',
 };

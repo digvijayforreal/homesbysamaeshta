@@ -251,7 +251,6 @@ function initContact() {
     if (a.textContent.trim() === '—') a.textContent = CONTACT.instagramHandle;
   });
   set('address', (el) => (el.textContent = CONTACT.address));
-  set('hours', (el) => (el.textContent = CONTACT.hours));
   set('whatsapp', (a) => (a.href = waBase));
 
   const form = document.getElementById('contactForm');
