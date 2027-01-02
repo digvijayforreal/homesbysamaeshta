@@ -83,7 +83,7 @@
 
           <!-- Launch screen -->
           <div class="launch" id="launch">
-            <img class="launch-img" src="/images/launch.jpg" alt="Samaeshta logo in gold on a panelled wall" width="1600" height="900" loading="lazy" />
+            <img class="launch-img" src="/images/launch-wall.jpg" alt="" width="1672" height="941" fetchpriority="high" />
             <div class="launch-ui">
               <div class="loader" role="progressbar" aria-label="Loading experience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="loader">
                 <span class="loader-num" id="loaderNum">0</span>
@@ -96,10 +96,22 @@
             </div>
           </div>
 
-          <!-- Center logo (transparent) floating over the video -->
+          <!-- Keep the gold lockup in one layer throughout the wall-to-frames dissolve. -->
+          <svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+            <defs><filter id="gold-edge" color-interpolation-filters="sRGB">
+              <feMorphology in="SourceAlpha" operator="erode" radius="0.7" result="inset"/>
+              <feComponentTransfer in="SourceGraphic">
+                <feFuncR type="table" tableValues="0 .25 .5 .75 .90"/>
+                <feFuncG type="table" tableValues="0 .25 .5 .73 .80"/>
+                <feFuncB type="table" tableValues="0 .25 .5 .60 .64"/>
+              </feComponentTransfer>
+              <feComposite in2="inset" operator="in"/>
+            </filter></defs>
+          </svg>
           <div class="hero-logo" id="heroLogo" aria-hidden="true">
             <img class="hero-mark" id="heroMark" src="/images/logo-mark.png" alt="" width="795" height="612" />
             <img class="hero-word" id="heroWord" src="/images/logo-word.png" alt="" width="1100" height="208" />
+            <span class="hero-services">Architecture | Interiors | Design</span>
           </div>
         </div>
       </section>
